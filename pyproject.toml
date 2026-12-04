@@ -1,0 +1,25 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "motionrender"
+version = "0.1.0"
+description = "Motion rendering for HumanML3D and SnapMoGen joint sequences"
+readme = "README.md"
+requires-python = ">=3.11,<3.12"
+license = {file = "LICENSE"}
+dependencies = ["numpy>=1.24,<2", "bpy==4.2.22"]
+
+[project.optional-dependencies]
+smpl = ["torch>=2.0,<3", "smplx==0.1.28", "scipy>=1.10,<2", "h5py>=3.8,<4"]
+
+[project.scripts]
+motion-render = "render_motion:main"
+
+[tool.setuptools]
+py-modules = ["render_motion"]
+license-files = ["LICENSE", "NOTICE.md", "licenses/light-t2m-MIT.txt"]
+
+[tool.setuptools.packages.find]
+include = ["motionrender*"]

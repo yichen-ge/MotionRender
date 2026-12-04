@@ -1,0 +1,17 @@
+__pycache__/
+*.py[cod]
+.venv/
+*.egg-info/
+build/
+dist/
+.DS_Store
+assets/**
+!assets/README.md
+rendered/
+outputs/
+*.mp4
+*.npy
+*.npz
+*.pkl
+*.h5
+*.log
