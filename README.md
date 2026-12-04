@@ -114,7 +114,9 @@ python render_motion.py --npy outputs/snapmogen/sample.npy \
 
 `--device` selects the PyTorch device for fitting. `--accelerator` and `--gpu-id` select the Blender rendering device. These settings are independent. CUDA rendering falls back to CPU if the requested render device is unavailable.
 
-SnapMoGen joints are mapped to 22 observed SMPL joint positions, ending at the wrists. SMPL hand endpoints 22 and 23 have no corresponding observations in SnapMoGen and are excluded from the fitting loss. They are not constrained to coincide with the wrists. The rendered SMPL mesh still includes hands. The fitted SMPL surface is a visualization of the supplied joints; it does not recover ground-truth body shape or clothing.
+For SnapMoGen, SMPL fitting uses 22 corresponding body joints, including the wrists. The two SMPL hand joints have no SnapMoGen counterparts and are excluded from the joint-fitting loss. The rendered mesh includes the full SMPL body and hands.
+
+Fitted SMPL meshes visualize the input motion; they do not reconstruct the subject's actual body shape or clothing.
 
 Mesh fits are cached under `cache/smpl_vertices/` within the output root. A companion JSON records the source content, dataset, scale, smoothing, fitting iterations, and asset directory. SnapMoGen caches also record the joint-mapping version, so old 24-target fits are not reused by the 22-target mapping. Changing those settings refits the motion when the render is rerun. `--overwrite` rerenders existing outputs and forces a new fit. After replacing asset files in the same directory, use `--overwrite`. To update existing SnapMoGen renders made with the old mapping, rerun them with `--overwrite`.
 
